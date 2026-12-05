@@ -3,10 +3,11 @@ const express = require('express');
 const session = require('express-session');
 const path = require('path');
 
+const authRoutes = require('./routes/authRoutes');
+const groupRoutes = require('./routes/groupRoutes');
+
 const app = express();
 const PORT = process.env.PORT || 3000;
-
-const authRoutes = require('./routes/authRoutes');
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -31,8 +32,9 @@ app.get('/api/health', (req, res) => {
   res.json({ ok: true, message: 'Servidor de HomeHub funcionando' });
 });
 
+app.use('/api/auth', authRoutes);
+app.use('/api/groups', groupRoutes);
+
 app.listen(PORT, () => {
   console.log(`Servidor HomeHub escuchando en http://localhost:${PORT}`);
 });
-
-app.use('/api/auth', authRoutes);
