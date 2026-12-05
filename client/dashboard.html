@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HomeHub — Panel del hogar</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <span class="brand">HomeHub</span>
+      <div class="user-controls">
+        <span id="user-greeting" class="user-name">Cargando...</span>
+        <button type="button" id="logout-btn" class="btn btn-secondary">Cerrar sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="dashboard-container">
+    <div id="alert-box" class="alert hidden" role="alert"></div>
+
+    <!-- Vista cuando el usuario aún no tiene grupo -->
+    <section id="no-group-section" class="hidden">
+      <div class="section-header">
+        <h1>Configura tu grupo doméstico</h1>
+        <p>Crea un hogar nuevo o únete a uno existente usando su código de invitación.</p>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <h2>Crear un grupo</h2>
+          <form id="create-group-form">
+            <div class="form-group">
+              <label for="group-name">Nombre del grupo o vivienda</label>
+              <input type="text" id="group-name" name="name" placeholder="Ej. Piso Centro" required />
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Crear grupo</button>
+          </form>
+        </article>
+
+        <article class="card">
+          <h2>Unirse a un grupo</h2>
+          <form id="join-group-form">
+            <div class="form-group">
+              <label for="invite-code">Código de invitación</label>
+              <input type="text" id="invite-code" name="inviteCode" placeholder="Ej. CASA-488EC2" required />
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Unirse al grupo</button>
+          </form>
+        </article>
+      </div>
+    </section>
+
+    <!-- Vista cuando el usuario ya pertenece a un grupo -->
+    <section id="has-group-section" class="hidden">
+      <div class="card group-summary">
+        <div class="group-header">
+          <div>
+            <span class="badge">Grupo doméstico</span>
+            <h1 id="group-title">Cargando grupo...</h1>
+          </div>
+          <div class="invite-box">
+            <span class="invite-label">Código de invitación</span>
+            <strong id="group-invite-code" class="invite-code">---</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Miembros del grupo</h2>
+        <ul id="members-list" class="members-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>
